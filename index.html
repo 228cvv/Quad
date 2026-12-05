@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Core Stack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"></div>
+<button class="corner" id="pauseB" style="right:12px" aria-label="Pause" hidden>⏸</button>
+<button class="corner" id="gearB" style="right:12px" aria-label="Settings">⚙</button>
+
+<div class="ov on" id="menu"><div class="start"><h1>TETRIS</h1><div class="big"><button class="tile" data-m="free" aria-label="Free mode"><svg viewBox="0 0 64 64"><g fill="#ff1f5a"><rect x="6" y="32" width="15" height="15" rx="3"/><rect x="24" y="32" width="15" height="15" rx="3"/><rect x="42" y="32" width="15" height="15" rx="3"/><rect x="24" y="14" width="15" height="15" rx="3"/></g></svg><b>Free</b></button><button class="tile" data-m="count" aria-label="Rating mode"><svg viewBox="0 0 64 64"><rect x="9" y="9" width="46" height="46" rx="9" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="9 6"/><circle cx="32" cy="32" r="7" fill="#22b8ff"/></svg><b>Rating</b><small id="bestR"></small></button></div></div></div>
+
+<div class="ov" id="pause"><div class="card"><h2>Paused</h2>
+<button class="mode" id="resume"><b>Resume</b></button>
+<button class="mode" id="settingsB"><b>Settings</b></button>
+<button class="mode" id="restart"><b>Restart</b></button>
+<button class="mode" id="quit"><b>Main menu</b></button></div></div>
+
+<div class="ov" id="over"><div class="card"><h2>Game over</h2><p id="overT"></p>
+<button class="mode" id="again"><b>Play again</b></button><button class="mode" id="quit2"><b>Main menu</b></button></div></div>
+
+<div class="ov" id="set"><div class="card"><h2>Settings</h2>
+<div class="tabs" id="tabs"><button data-t="look">Look</button><button data-t="blocks">Blocks</button><button data-t="sound">Sound</button></div>
+<div id="look">
+<div class="row"><label>Theme</label><span id="themes"></span></div>
+<div class="row"><label>Background</label><select id="bgSel"><option value="plain">Plain</option><option value="grid">Grid</option><option value="lines">Neon lines</option><option value="dots">Dots</option><option value="stars">Stars</option><option value="glow">Glow</option><option value="img">My image</option></select>
+<label class="btn">Load image<input type="file" id="bgFile" accept="image/*" hidden></label></div>
+<div class="row"><label>Dim image</label><input type="range" id="dim" min="0" max="90"></div></div>
+<div id="blocks"><div class="row" id="btheme"></div><canvas id="bprev" width="400" height="90" style="position:static;height:70px;width:100%"></canvas></div>
+<div id="sound">
+<div class="row"><label>Volume</label><input type="range" id="vol" min="0" max="100"></div>
+<div class="row"><label>Sound pack</label><select id="pack"><option value="soft">Soft</option><option value="arcade">Arcade</option><option value="wood">Wood</option></select></div>
+<div class="row"><label class="btn">Load place sound<input type="file" class="snd" data-k="place" accept="audio/*" hidden></label>
+<label class="btn">Load clear sound<input type="file" class="snd" data-k="clear" accept="audio/*" hidden></label>
+<button id="sndReset">Reset sounds</button></div>
+<p class="tip" id="sndInfo">Using built-in sounds. Loaded files last until you reload the page.</p></div>
+<div class="row"><button id="setBack" style="margin-left:auto">Done</button></div></div></div>
+
+<script src="game.js"></script>
+</body>
+</html>
